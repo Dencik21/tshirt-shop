@@ -8,28 +8,29 @@
 import SwiftUI
 
 struct UserInfoView: View {
-    @StateObject private var userInfoViewModel = UserViewModel()
+    @EnvironmentObject var userViewModel: UserViewModel
+    
     var body: some View {
          Form {
             Section(header: Text("User info")) {
-                TextField("Name", text: $userInfoViewModel.name)
+                TextField("Name", text: $userViewModel.name)
                     .autocapitalization(.words)
-                TextField("Street", text: $userInfoViewModel.street)
+                TextField("Street", text: $userViewModel.street)
                     .textContentType(.streetAddressLine1)
                     .autocapitalization(.words)
-                TextField("City", text: $userInfoViewModel.city)
+                TextField("City", text: $userViewModel.city)
                     .textContentType(.addressCity)
                     .autocapitalization(.words)
             }
              Section(header: Text("Gespeicherte User")){
-                 if userInfoViewModel.user.isEmpty {
+                 if userViewModel.user.isEmpty {
                     ContentUnavailableView{
                         Label("Noch kein Daten vorhanden", systemImage:"person.fill.questionmark")
                      } description: {
                          Text("Du kannst deine Daten hier speichern")
                      }
                  }
-                 List(userInfoViewModel.user) { user in
+                 List(userViewModel.user) { user in
                      Text("Ihre Name: \(user.name)")
                      Text("Street: \(user.street)")
                      Text("City: \(user.city)")
@@ -37,7 +38,7 @@ struct UserInfoView: View {
              }
         }
         Button{
-            userInfoViewModel.userspeichern()
+            userViewModel.userspeichern()
         } label: {
            Text("Save")
                 .font(.title)
@@ -54,6 +55,7 @@ struct UserInfoView: View {
 #Preview {
     NavigationStack {
         UserInfoView()
+            .environmentObject(UserViewModel())
     }
    
 }

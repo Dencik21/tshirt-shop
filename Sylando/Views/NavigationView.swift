@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct NavigationView: View {
+    
     init() {
       UITabBar.appearance().backgroundColor = .black
       UITabBar.appearance().unselectedItemTintColor = .white
@@ -15,12 +16,12 @@ struct NavigationView: View {
     
     var body: some View {
         TabView{
-             Tab("T-Shirts",systemImage: "tshirt.fill"){
+             Tab("Schop",systemImage: "tshirt.fill"){
                  NavigationStack{
                      ShirtListView()
                  }
             }
-            Tab("Cart",systemImage: "cart.fill"){
+            Tab("Warenkorb",systemImage: "cart.fill"){
                 NavigationStack{
                     CartView()
                 }
@@ -30,5 +31,5 @@ struct NavigationView: View {
 }
 
 #Preview {
-    NavigationView()
+    NavigationView().environmentObject(ShirtsViewModel()).environmentObject(CartViewModel()).environmentObject(UserViewModel())
 }
