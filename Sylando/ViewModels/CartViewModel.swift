@@ -16,7 +16,9 @@ class CartViewModel: ObservableObject {
         Shirt(title: "Black T-shirt", price: 24.99, size: .l),
         Shirt(title: "Graphic T-shirt", price: 30.50, size: .s)
     ]
-    
+    var totalPrice: Double {
+        cartShirt.reduce(0) { $0 + $1.price }
+    }
     func addToCart(_ shirt: Shirt) {
         cartShirt.append(shirt)
     }

@@ -9,6 +9,7 @@ import SwiftUI
 
 struct UserInfoView: View {
     @EnvironmentObject var userViewModel: UserViewModel
+    @Environment(\.dismiss) var dismiss
     
     var body: some View {
          Form {
@@ -39,12 +40,16 @@ struct UserInfoView: View {
         }
         Button{
             userViewModel.userspeichern()
+            if !userViewModel.user.isEmpty {
+                dismiss()
+            }
         } label: {
            Text("Save")
                 .font(.title)
                 .foregroundColor(.white)
                 .padding()
-                .background(Color.orange)
+                .frame(width: 400, height: 50)
+                .background(userViewModel.user.isEmpty ? Color.gray : Color.orange)
                 .cornerRadius(20)
        }
           

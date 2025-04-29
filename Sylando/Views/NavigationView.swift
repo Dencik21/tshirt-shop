@@ -31,5 +31,8 @@ struct NavigationView: View {
 }
 
 #Preview {
-    NavigationView().environmentObject(ShirtsViewModel()).environmentObject(CartViewModel()).environmentObject(UserViewModel())
+    NavigationView()
+        .environmentObject(ShirtsViewModel())
+        .environmentObject(CartViewModel())
+        .environmentObject(UserViewModel())
 }

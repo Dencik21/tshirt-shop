@@ -21,7 +21,8 @@ struct ShirtListView: View {
                    .font(.headline)
                Text(shirt.size.title)
                    .font(.caption)
-                 Text(shirt.price.description)
+               Text("Preis: \(shirt.price, specifier: "%.2f") €")
+                   .font(.caption)
                   .font(.caption)
                
             }

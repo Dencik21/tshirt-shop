@@ -10,6 +10,7 @@ import SwiftUI
 struct CartView: View {
     @EnvironmentObject var userViewModel: UserViewModel
     @EnvironmentObject var cartViewModel: CartViewModel
+    @State var navigationToSummary: Bool = false
     
     var body: some View {
         NavigationStack {
@@ -28,28 +29,46 @@ struct CartView: View {
                             Text("Du kannst T-Shirts in den Warenkorb hinzufügen.")
                         }
                     } else {
-                            ForEach(cartViewModel.cartShirt) { shirt in
-                                HStack {
-                                    Text(shirt.title)
-                                        .font(.title3)
-                                    Spacer()
-                                    Text("Preis: \(shirt.price, specifier: "%.2f") €")
-                                        .font(.subheadline)
-                                    Button("Remove"){
-                                        cartViewModel.removeFromCart(shirt)
-                                    }
-                                    .font(.caption)
-                                    .foregroundColor(.white)
-                                    .padding(5)
-                                    .background(Color.red)
-                                    .cornerRadius(5)
+                        ForEach(cartViewModel.cartShirt) { shirt in
+                            HStack {
+                                Text(shirt.title)
+                                    .font(.title3)
+                                Spacer()
+                                Text("Preis: \(shirt.price, specifier: "%.2f") €")
+                                    .font(.subheadline)
+                                
+                            }
+                            .swipeActions(edge: .trailing) {
+                                Button(role: .destructive){
+                                    cartViewModel.removeFromCart(shirt)
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
                                 }
                             }
-                        
+                        }
                     }
                 }
+                Button {
+                    navigationToSummary = true
+                } label: {
+                    Text("Checkout")
+                        .font(.title)
+                        .foregroundColor(.white)
+                        .padding()
+                        .frame(width: 400, height: 50)
+                        .background(cartViewModel.cartShirt.isEmpty ? Color.gray : Color.orange)
+                        .cornerRadius(20)
+                    
+                }
             }
+            
             .navigationTitle("Warenkorb")
+            .navigationDestination(isPresented: $navigationToSummary){
+                CheckoutSummaryView()
+                    .environmentObject(userViewModel)
+                    .environmentObject(cartViewModel)
+            }
+            
         }
         
     }

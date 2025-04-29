@@ -24,6 +24,7 @@ class UserViewModel: ObservableObject {
             return }
         let newUser = User(name: name, city: city, street: street)
         user.append(newUser)
+        print("Gespeicherter Benutzer: \(newUser)")
         name = ""
         street = ""
         city = ""
