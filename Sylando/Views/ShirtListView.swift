@@ -13,47 +13,45 @@ struct ShirtListView: View {
     @State private var showAddSheet: Bool = false
     var body: some View {
         List(shirtsViewModel.shirts) { shirt in
-           VStack(alignment: .leading) {
-            Image(systemName: "photo")
-                    .resizable()
-                    .frame(width: 50, height: 50)
-                 Text(shirt.title)
-                   .font(.headline)
-               Text(shirt.size.title)
-                   .font(.caption)
-               Text("Preis: \(shirt.price, specifier: "%.2f") €")
-                   .font(.caption)
-                  .font(.caption)
-               
-            }
-           .swipeActions(edge: .leading) {
-               Button(role: .destructive){
-                   shirtsViewModel.deleteShirt(_shirt: shirt)
-               } label: {
-                   Label("Delete", systemImage: "trash")
-               }
-           }
-           .swipeActions(edge: .trailing){
-               Button(role: .destructive){
-                   cartViewModel.addToCart(shirt)
-               } label: {
-                   Label("Add to cart", systemImage: "cart.fill")
-               }
-               .tint(.gray)
-           }
+            ShirtListRowView(shirt: shirt)
+                .swipeActions(edge: .leading) {
+                    Button(role: .destructive){
+                        shirtsViewModel.deleteShirt(_shirt: shirt)
+                    } label: {
+                        Label("Delete", systemImage: "trash")
+                    }
+                }
+                .swipeActions(edge: .trailing){
+                    Button(role: .destructive){
+                        cartViewModel.addToCart(shirt)
+                    } label: {
+                        Label("Add to cart", systemImage: "cart.fill")
+                    }
+                    .tint(.gray)
+                }
+            
         }
         .navigationTitle("T-Shirts")
+        .scrollContentBackground(.hidden)
         .toolbar{
             ToolbarItem(placement: .topBarTrailing){
                 Button{
                     showAddSheet.toggle()
                 } label: {
-                    Image(systemName: "plus")
-                        .foregroundColor(.white)
-                        .padding()
-                        .frame(width: 50, height: 50)
-                        .background(Color.orange)
-                        .clipShape(Circle())
+                    ZStack{
+                        Image(systemName: "tshirt.fill")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 50, height: 50)
+                            .foregroundColor(.orange)
+                        Image(systemName: "plus.bubble.fill")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 20, height: 20)
+                            .foregroundColor(.brown)
+                        
+                    }
+                    
                 }
             }
         }
@@ -61,12 +59,18 @@ struct ShirtListView: View {
             ShirtAddView(isPresented: $showAddSheet)
         }
     }
-        
+    
+    
+    
+    
+    
 }
+
+
 
 #Preview {
     NavigationStack {
         ShirtListView().environmentObject(ShirtsViewModel()).environmentObject(CartViewModel())
     }
-   
+    
 }

@@ -27,4 +27,7 @@ class CartViewModel: ObservableObject {
             cartShirt.remove(at: index)
         }
     }
+    func clearCart(){
+        cartShirt.removeAll()
+    }
 }

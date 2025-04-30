@@ -31,8 +31,13 @@ struct CartView: View {
                     } else {
                         ForEach(cartViewModel.cartShirt) { shirt in
                             HStack {
+                                VStack(alignment: .leading){
                                 Text(shirt.title)
-                                    .font(.title3)
+                                        .font(.title3)
+                                Text("Größe: \(shirt.size)")
+                                        .font(.subheadline)
+                                        .foregroundColor(.secondary)
+                                }
                                 Spacer()
                                 Text("Preis: \(shirt.price, specifier: "%.2f") €")
                                     .font(.subheadline)
@@ -51,15 +56,21 @@ struct CartView: View {
                 Button {
                     navigationToSummary = true
                 } label: {
-                    Text("Checkout")
-                        .font(.title)
+                    HStack{
+                        Text("Zur Kasse gehen")
+                        Image(systemName: "basket.fill")
+                    }
+                        .font(.title2)
                         .foregroundColor(.white)
                         .padding()
                         .frame(width: 400, height: 50)
                         .background(cartViewModel.cartShirt.isEmpty ? Color.gray : Color.orange)
                         .cornerRadius(20)
-                    
+                        .shadow(radius: 5)
+                       
                 }
+                .disabled(cartViewModel.cartShirt.isEmpty)
+                .listRowBackground(Color.clear)
             }
             
             .navigationTitle("Warenkorb")

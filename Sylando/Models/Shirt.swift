@@ -12,5 +12,5 @@ struct Shirt: Identifiable {
     var title: String
     var price: Double
     var size: Size = .m
-    
+    var quote: Quote?
 }

@@ -25,55 +25,81 @@ struct ShirtAddView: View {
                         }
                     }
                 }
-                
-                if shirtsViewModel.userAddedSchirts.isEmpty {
-                    ContentUnavailableView{
-                        Label("Noch keine T-Shirts", systemImage:"tshirt.fill")
-                    } description: {
-                        Text("Du kannst in diesem Abschnitt neue T-Shirts hinzufügen. Führ einfach alle notwendigen Details ein und drücke Plus unten an.")
-                    }
-                } else {
-                    List {
-                        ForEach(shirtsViewModel.userAddedSchirts) { shirt in
-                                VStack(alignment: .leading){
-                                        Text(shirt.title)
-                                            .font(.headline)
-                                        Text("Preis: \(shirt.price, specifier: "%.2f") €")
-                                            .font(.caption)
-                                        Text("Größe: \(shirt.size.title)")
-                                            .font(.caption)
-                                    }
-                            }
+                Section(header: Text("Preview")) {
+                    if !shirtsViewModel.quotes.isEmpty, let quotes = shirtsViewModel.quotes.first {
+                        ZStack {
+                            Image(systemName: "tshirt.fill")
+                                .font(.system(size: 200))
+                                .fontWeight(.ultraLight)
+                                .foregroundStyle(.blue)
+                            
+                            Text(quotes.text)
+                                .font(.caption)
+                                .fontWeight(.bold)
+                                .frame(width: 110)
+                                .foregroundStyle(.white)
+                                .multilineTextAlignment(.center)
+                        }
+                        .frame(maxWidth: .infinity)
+                    }  else {
+                        ContentUnavailableView{
+                            Label("Noch keine Zitate auf deinem T-Shirt", systemImage:"quote.closing")
+                         } description: {
+                             Text("Klike auf New Zitate, um neue Zitate zu laden.")
+                         }
                     }
                 }
-                
-            }
-            .navigationTitle("Neues T-Shirt")
-            .toolbar {
-                ToolbarItem(placement: .bottomBar) {
-                    Button {
-                        shirtsViewModel.addShirt()
+                Section{
+                    Button{
+                        shirtsViewModel.fetchQuotes()
                     } label: {
-                        Image(systemName: "plus")
+                        Text("Neue Zitate laden")
+                            .font(.title3)
                             .foregroundColor(.white)
                             .padding()
-                            .frame(width: 50, height: 50)
+                            .frame(width: 400, height: 50)
                             .background(Color.orange)
-                            .clipShape(Circle())
+                            .cornerRadius(50)
                     }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button{
-                        isPresented = false
-                    } label: {
-                        Image(systemName: "xmark.circle")
-                    }
+                    .listRowBackground(Color.clear)
                     
                 }
+                
+                Button {
+                    shirtsViewModel.addShirt()
+                    isPresented = false
+                } label: {
+                    HStack{
+                        Text("Neues T-Shirt")
+                            .font(.headline)
+                            .foregroundColor(.white)
+                       
+                            Image(systemName: "tshirt")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 40, height: 40)
+                                    .foregroundColor(.white)
+                    }
+                }
+                .listRowBackground(Color.clear)
+                .frame(width: 400, height: 50)
+                .background(Color.orange)
+                .accessibilityLabel("Add new T-Shirt")
+                .disabled(shirtsViewModel.title.isEmpty || shirtsViewModel.price.isNaN)
+                
+                
+            }
+            
+        }
+        .navigationTitle("Neues T-Shirt")
+        .toolbar {
+            ToolbarItem(placement: .bottomBar) {
+                
             }
         }
     }
 }
+
 #Preview {
     ShirtAddView(isPresented: .constant(false)).environmentObject(ShirtsViewModel())
         .environmentObject(CartViewModel())

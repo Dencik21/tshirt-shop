@@ -37,22 +37,26 @@ struct UserInfoView: View {
                      Text("City: \(user.city)")
                  }
              }
-        }
-        Button{
-            userViewModel.userspeichern()
-            if !userViewModel.user.isEmpty {
-                dismiss()
+             Button{
+                 userViewModel.userspeichern()
+                 if !userViewModel.user.isEmpty {
+                     dismiss()
+                 }
+             } label: {
+                 HStack{
+                    Text("Deine Daten speichern")
+                    Image(systemName: "person.crop.circle.badge.plus")
+                 }
+               
+                     .font(.title3)
+                     .foregroundColor(.white)
+                     .padding()
+                     .frame(width: 400, height: 50)
+                     .background(Color.orange)
+                     .cornerRadius(50)
             }
-        } label: {
-           Text("Save")
-                .font(.title)
-                .foregroundColor(.white)
-                .padding()
-                .frame(width: 400, height: 50)
-                .background(userViewModel.user.isEmpty ? Color.gray : Color.orange)
-                .cornerRadius(20)
-       }
-          
+             .listRowBackground(Color.clear)
+        }
          .navigationTitle("User info")
     }
 }

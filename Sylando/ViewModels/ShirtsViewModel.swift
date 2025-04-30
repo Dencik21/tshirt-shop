@@ -14,7 +14,8 @@ class ShirtsViewModel: ObservableObject {
     @Published var size: Size = .allCases.first!
     @Published var price: Double = 0
     @Published var userAddedSchirts: [Shirt] = []
-   
+    @Published var quote: String = ""
+    private let quoterepoitory = QuoteRepository()
     
     @Published var shirts: [Shirt] = [
         Shirt(title: "Classic T-shirt", price: 19.99, size:.m),
@@ -22,7 +23,19 @@ class ShirtsViewModel: ObservableObject {
         Shirt(title: "Graphic T-shirt", price: 30.50, size: .s)
     ]
      
+    @Published var quotes: [Quote] = []
     
+   func fetchQuotes()  {
+        Task {
+           do {
+               quotes = try await quoterepoitory.getQuteFromAPI()
+           } catch let error as HTTPError {
+               print("Failed to fetch quotes: \(error.message)")
+           } catch {
+               print(error)
+           }
+       }
+    }
     
     func deleteShirt(_shirt: Shirt){
         if let index = shirts.firstIndex(where: {$0.id == _shirt.id}){
@@ -33,12 +46,13 @@ class ShirtsViewModel: ObservableObject {
         if title.isEmpty && price == 0 && size == .allCases.first!{
             return
         } else {
-            let newShirt = Shirt(title: title,price: price,size: size)
+            let newShirt = Shirt(title: title,price: price,size: size,quote: quotes.first)
             userAddedSchirts.append(newShirt)
             shirts.append(newShirt)
             title = ""
             price = 0
             size = .allCases.first!
+            quotes = []
         }
     }
     func selectShirt(_ shirt: Shirt){
