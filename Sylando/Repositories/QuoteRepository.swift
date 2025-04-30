@@ -7,7 +7,12 @@
 
 import Foundation
 
-class QuoteRepository {
+protocol QuoteRepository {
+    func  getQuteFromAPI() async throws -> [Quote]
+}
+
+
+class RemoteQuoteRepository: QuoteRepository {
     func getQuteFromAPI() async throws -> [Quote] {
         let urlString = "https://api.syntax-institut.de/quotes?language=DE"
         
@@ -18,5 +23,18 @@ class QuoteRepository {
         let result = try JSONDecoder().decode([Quote].self, from: data)
         
         return result
+    }
+}
+class LocalQuoteRepository: QuoteRepository {
+    private let dummyQuotes: [Quote] = [
+        Quote(id: "1", text: "Bleib positiv", author: "Unknown", category: "Motivation"),
+        Quote(id: "2", text: "Sei geduldig", author: "Unknown", category: "Motivation"),
+        Quote(id: "3", text: "Das Leben ist ein Abenteuer", author: "Unknown", category: "Motivation"),
+        Quote(id: "4", text: "Träum groß, arbeite hart", author: "Unknown", category: "Motivation")
+
+    ]
+    func getQuteFromAPI() async throws -> [Quote] {
+        try await Task.sleep(nanoseconds: 500_000_000)
+        return dummyQuotes
     }
 }

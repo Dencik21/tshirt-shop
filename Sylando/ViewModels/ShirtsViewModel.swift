@@ -15,7 +15,10 @@ class ShirtsViewModel: ObservableObject {
     @Published var price: Double = 0
     @Published var userAddedSchirts: [Shirt] = []
     @Published var quote: String = ""
-    private let quoterepoitory = QuoteRepository()
+    private let quoteRepoitory: QuoteRepository
+    init(quoterepoitory: QuoteRepository = RemoteQuoteRepository()) {
+        self.quoteRepoitory = quoterepoitory
+    }
     
     @Published var shirts: [Shirt] = [
         Shirt(title: "Classic T-shirt", price: 19.99, size:.m),
@@ -28,7 +31,7 @@ class ShirtsViewModel: ObservableObject {
    func fetchQuotes()  {
         Task {
            do {
-               quotes = try await quoterepoitory.getQuteFromAPI()
+               quotes = try await quoteRepoitory.getQuteFromAPI()
            } catch let error as HTTPError {
                print("Failed to fetch quotes: \(error.message)")
            } catch {
@@ -43,18 +46,14 @@ class ShirtsViewModel: ObservableObject {
         }
     }
     func addShirt(){
-        if title.isEmpty && price == 0 && size == .allCases.first!{
-            return
-        } else {
-            let newShirt = Shirt(title: title,price: price,size: size,quote: quotes.first)
-            userAddedSchirts.append(newShirt)
-            shirts.append(newShirt)
-            title = ""
-            price = 0
-            size = .allCases.first!
-            quotes = []
+        guard !title.isEmpty, price > 0 else { return }
+        let newShirt = Shirt(title: title,price: price,size: size,quote: quotes.first)
+                shirts.append(newShirt)
+                title = ""
+                price = 0
+                size = .allCases.first!
+                quotes = []
         }
-    }
     func selectShirt(_ shirt: Shirt){
         selectedShirt = shirt
     }

@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ShirtListRowView: View {
+    @ObservedObject var shirtsViewModel: ShirtsViewModel
     let shirt: Shirt
     var body: some View {
         HStack(spacing: 15){
@@ -54,5 +55,7 @@ struct ShirtListRowView: View {
 
 
 #Preview {
-    ShirtListRowView(shirt: Shirt(title: "Classic T-shirt", price: 20.00, size: .m, quote:Quote(id: "1", text: "Stay focused on your goals.", author: "Unknown",  category: "Motivation")))
+    ShirtListRowView(
+        shirtsViewModel: ShirtsViewModel(), shirt: Shirt(title: "Classic T-shirt", price: 20.00, size: .m, quote:Quote(id: "1", text: "Stay focused on your goals.", author: "Unknown",  category: "Motivation"))
+        )
 }

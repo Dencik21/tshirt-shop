@@ -13,7 +13,7 @@ struct ShirtListView: View {
     @State private var showAddSheet: Bool = false
     var body: some View {
         List(shirtsViewModel.shirts) { shirt in
-            ShirtListRowView(shirt: shirt)
+            ShirtListRowView(shirtsViewModel: shirtsViewModel, shirt: shirt)
                 .swipeActions(edge: .leading) {
                     Button(role: .destructive){
                         shirtsViewModel.deleteShirt(_shirt: shirt)
